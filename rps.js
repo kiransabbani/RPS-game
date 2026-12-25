@@ -1,12 +1,11 @@
-let score = JSON.parse(localStorage.getItem('score')) || {
-    wins: 0,
-    losses: 0,
-    ties: 0
-};
+let score = loadScore();
 
 updateScore();
 
 function playGame(playerMove){
+    if (!['rock', 'paper', 'scissors'].includes(playerMove)) {
+        return;
+    }
 
     const computerMove = pickComputerMove();
 
@@ -66,30 +65,67 @@ function playGame(playerMove){
 
     localStorage.setItem('score', JSON.stringify(score));
 
-    document.querySelector('.result').innerHTML = result;
+    document.querySelector('.result').textContent = result;
 
-    document.querySelector('.move-display').innerHTML =
-        `You
-        <img src="${playerMove}.png" class="moves">
-        <img src="${computerMove}.png" class="moves">
-        Computer`;
+    const moveDisplay = document.querySelector('.move-display');
+    moveDisplay.replaceChildren();
+
+    moveDisplay.append('You ');
+    moveDisplay.append(createMoveImage(playerMove));
+    moveDisplay.append(createMoveImage(computerMove));
+    moveDisplay.append(' Computer');
 
     updateScore();
 }
 
 function updateScore(){
-    document.querySelector('.score').innerHTML =
+    document.querySelector('.score').textContent =
         `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
 }
 
 function resetScore(){
-    score.wins = 0;
-    score.losses = 0;
-    score.ties = 0;
-
-    localStorage.removeItem('score');
-
+    score = createEmptyScore();
+    saveScore();
+    document.querySelector('.result').textContent = '';
+    document.querySelector('.move-display').replaceChildren();
     updateScore();
+}
+
+function createEmptyScore(){
+    return { wins: 0, losses: 0, ties: 0 };
+}
+
+function loadScore(){
+    try {
+        const savedScore = JSON.parse(localStorage.getItem('score'));
+        if (
+            savedScore &&
+            Number.isInteger(savedScore.wins) &&
+            savedScore.wins >= 0 &&
+            Number.isInteger(savedScore.losses) &&
+            savedScore.losses >= 0 &&
+            Number.isInteger(savedScore.ties) &&
+            savedScore.ties >= 0
+        ) {
+            return savedScore;
+        }
+    } catch (error) {
+        localStorage.removeItem('score');
+    }
+
+    return createEmptyScore();
+}
+
+function saveScore(){
+    localStorage.setItem('score', JSON.stringify(score));
+}
+
+function createMoveImage(move){
+    const image = document.createElement('img');
+    image.src = `${move}.png`;
+    image.className = 'moves';
+    image.alt = move[0].toUpperCase() + move.slice(1);
+    return image;
 }
 
 function pickComputerMove(){

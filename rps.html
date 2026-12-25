@@ -10,16 +10,16 @@
 
   <p class="title">Rock Paper Scissors</p>
 
-  <button class="move-button" onclick="playGame('rock')">
-    <img src="rock.png" class="icon">
+  <button class="move-button" type="button" onclick="playGame('rock')" aria-label="Play rock">
+    <img src="rock.png" class="icon" alt="Rock">
   </button>
 
-  <button class="move-button" onclick="playGame('paper')">
-    <img src="paper.png" class="icon">
+  <button class="move-button" type="button" onclick="playGame('paper')" aria-label="Play paper">
+    <img src="paper.png" class="icon" alt="Paper">
   </button>
 
-  <button class="move-button" onclick="playGame('scissors')">
-    <img src="scissors.png" class="icon">
+  <button class="move-button" type="button" onclick="playGame('scissors')" aria-label="Play scissors">
+    <img src="scissors.png" class="icon" alt="Scissors">
   </button>
 
   <p class="result"></p>
@@ -28,7 +28,7 @@
 
   <p class="score"></p>
 
-  <button onclick="resetScore()">Reset</button>
+  <button class="reset-button" type="button" onclick="resetScore()">Reset</button>
 
   <script src="rps.js"></script>
 
